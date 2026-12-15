@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  font-family: var(--font-ui), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible interactive cursors */
+button:not(:disabled),
+select:not(:disabled),
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="range"]:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+}
+
+/* Custom broadcast subtitle typography */
+.bacot-font-montserrat {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+.bacot-font-anton {
+  font-family: var(--font-anton), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+
+.bacot-font-bangers {
+  font-family: var(--font-bangers), cursive;
+  font-weight: 400;
+  letter-spacing: 0.055em;
+}
+
+/*
+ * Chroma-key-safe hard outline:
+ * paint-order: stroke fill keeps letterforms thick and readable;
+ * hard 0-blur layered shadows prevent semi-transparent green/blue fringe in OBS / TikTok LIVE Studio.
+ */
+.bacot-subtitle-stroke {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.11em #000000;
+  text-shadow:
+    -0.04em -0.04em 0 #000000,
+    0.04em -0.04em 0 #000000,
+    -0.04em 0.04em 0 #000000,
+    0.04em 0.04em 0 #000000,
+    0 0.09em 0 #000000;
+}
+
+.bacot-subtitle-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-wrap: balance;
+  padding: 0.14em 0.24em;
+  line-height: 1.15;
+}
+
+.bacot-reactive-transition {
+  transition:
+    transform 170ms cubic-bezier(0.22, 1.4, 0.36, 1),
+    color 130ms ease-out,
+    opacity 260ms ease-out;
+  will-change: transform, opacity;
+}
+
+@keyframes bacot-shake {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate3d(-4px, -2px, 0) rotate(-1.2deg);
+  }
+  30% {
+    transform: translate3d(4px, 2px, 0) rotate(1.1deg);
+  }
+  45% {
+    transform: translate3d(-4px, 2px, 0) rotate(-1deg);
+  }
+  60% {
+    transform: translate3d(4px, -2px, 0) rotate(1.2deg);
+  }
+  75% {
+    transform: translate3d(-3px, 1px, 0) rotate(-0.8deg);
+  }
+  90% {
+    transform: translate3d(3px, -1px, 0) rotate(0.8deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.bacot-shake {
+  display: inline-block;
+  animation: bacot-shake 190ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bacot-shake {
+    animation: none;
+  }
+
+  .bacot-reactive-transition {
+    transition: opacity 150ms linear, color 120ms linear;
+  }
+}
+
+/* Subtle checkerboard indicator only shown behind Transparent preview when panel is open */
+.bacot-transparent-preview {
+  background-color: #141418;
+  background-image:
+    linear-gradient(45deg, #1f1f26 25%, transparent 25%),
+    linear-gradient(-45deg, #1f1f26 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1f1f26 75%),
+    linear-gradient(-45deg, transparent 75%, #1f1f26 75%);
+  background-size: 24px 24px;
+  background-position:
+    0 0,
+    0 12px,
+    12px -12px,
+    -12px 0;
+}
+
+/* Clean custom range input styling for studio sliders */
+input[type="range"].bacot-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type="range"].bacot-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #27272a;
+}
+
+input[type="range"].bacot-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  background: #facc15;
+  border: 2px solid #0a0a0a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+input[type="range"].bacot-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #27272a;
+}
+
+input[type="range"].bacot-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #facc15;
+  border: 2px solid #0a0a0a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Slim dark scrollbar for control drawer */
+.bacot-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bacot-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bacot-scroll::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
